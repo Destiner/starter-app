@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
