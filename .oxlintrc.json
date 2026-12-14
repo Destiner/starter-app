@@ -9,7 +9,60 @@
     "browser": true
   },
   "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/*.vue"],
+  "jsPlugins": [
+    {
+      "name": "import-policy",
+      "specifier": "eslint-plugin-import-x"
+    }
+  ],
+  "settings": {
+    "import-x/extensions": [
+      ".ts",
+      ".tsx",
+      ".cts",
+      ".mts",
+      ".js",
+      ".jsx",
+      ".cjs",
+      ".mjs"
+    ],
+    "import-x/external-module-folders": ["node_modules", "node_modules/@types"],
+    "import-x/parsers": {
+      "@typescript-eslint/parser": [".ts", ".tsx", ".cts", ".mts"]
+    },
+    "import-x/resolver": {
+      "typescript": true
+    }
+  },
   "rules": {
+    "import-policy/no-unresolved": "error",
+    "import-policy/order": [
+      "error",
+      {
+        "groups": [
+          "builtin",
+          "external",
+          "internal",
+          "parent",
+          "sibling",
+          "index"
+        ],
+        "newlines-between": "always",
+        "alphabetize": {
+          "order": "asc"
+        }
+      }
+    ],
+    "import-policy/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "eslint.config.js",
+          "vite.config.ts",
+          "test/**/*.test.ts"
+        ]
+      }
+    ],
     "constructor-super": "error",
     "for-direction": "error",
     "getter-return": "error",
