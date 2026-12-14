@@ -1,18 +1,23 @@
 import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import eslintPluginImportX from 'eslint-plugin-import-x';
 import pluginVue from 'eslint-plugin-vue';
 import { configs as tsConfigs, parser as tsParser } from 'typescript-eslint';
 import parserVue from 'vue-eslint-parser';
 
-export default [
-  js.configs.recommended,
-  eslintPluginImportX.flatConfigs.recommended,
-  eslintPluginImportX.flatConfigs.typescript,
-  ...tsConfigs.recommended,
-  ...pluginVue.configs['flat/recommended'],
+export default defineConfig([
   {
+    files: ['src/**/*.vue'],
+    extends: [
+      js.configs.recommended,
+      eslintPluginImportX.flatConfigs.recommended,
+      eslintPluginImportX.flatConfigs.typescript,
+      ...tsConfigs.recommended,
+      ...pluginVue.configs['flat/recommended'],
+    ],
     languageOptions: {
-      parser: tsParser,
+      parser: parserVue,
+      parserOptions: { parser: tsParser },
       ecmaVersion: 2020,
       sourceType: 'module',
     },
@@ -102,18 +107,9 @@ export default [
     },
   },
   {
-    files: ['*.vue', '**/*.vue'],
-    languageOptions: {
-      parser: parserVue,
-      parserOptions: {
-        parser: '@typescript-eslint/parser',
-      },
-    },
-  },
-  {
     files: ['src/pages/**/*.vue'],
     rules: {
       'vue/multi-word-component-names': 'off',
     },
   },
-];
+]);
